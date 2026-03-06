@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redes Wi‑Fi · Projeto de Rede LAN</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="images/logo.png" alt="Logótipo" class="logo" onerror="this.style.display='none'">
+      Projeto de Rede LAN
+    </h1>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="topologia.html">Topologia</a>
+      <a href="plano-ip.html">Plano IP</a>
+      <a href="servidores.html">Servidores</a>
+      <a href="wifi.html" class="active">Wi‑Fi</a>
+      <a href="testes.html">Testes</a>
+      <a href="evidencias.html">Evidências</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="wifi">
+      <h2>Redes Wi‑Fi</h2>
+      <p>
+        Foram criadas três redes sem fios distintas, de forma a separar os diferentes tipos de utilizadores
+        e aplicar políticas de acesso adequadas a cada grupo.
+      </p>
+
+      <!-- Cards das redes -->
+      <div class="grid">
+        <div class="info-item">
+          <h3>WiFi_Alunos</h3>
+          <ul>
+            <li><strong>Utilizadores:</strong> Estudantes da escola.</li>
+            <li><strong>Objetivo:</strong> Acesso à Internet e a serviços académicos.</li>
+            <li><strong>Segurança:</strong> WPA2-PSK com chave partilhada.</li>
+          </ul>
+        </div>
+
+        <div class="info-item">
+          <h3>WiFi_Professores</h3>
+          <ul>
+            <li><strong>Utilizadores:</strong> Docentes e funcionários.</li>
+            <li><strong>Objetivo:</strong> Acesso completo aos recursos internos.</li>
+            <li><strong>Segurança:</strong> WPA2-PSK com chave mais restrita.</li>
+          </ul>
+        </div>
+
+        <div class="info-item">
+          <h3>WiFi_Convidados</h3>
+          <ul>
+            <li><strong>Utilizadores:</strong> Visitantes ocasionais.</li>
+            <li><strong>Objetivo:</strong> Acesso limitado apenas à Internet.</li>
+            <li><strong>Segurança:</strong> WPA2-PSK, com tempo de acesso controlado.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Secção com imagem exemplo -->
+      <div style="margin-top: 3rem;">
+        <h3>Exemplo de Configuração no Packet Tracer</h3>
+        <div class="two-col">
+          <div class="text-col">
+            <p>
+              Na imagem ao lado é possível ver a configuração de um dos Access Points
+              no Cisco Packet Tracer. Foram definidos o SSID, o tipo de segurança (WPA2-PSK)
+              e a rede à qual o Access Point está associado.
+            </p>
+            <p>
+              Este Access Point está configurado para a rede <strong>WiFi_Alunos</strong>,
+              garantindo que apenas os dispositivos dos alunos se possam ligar.
+            </p>
+          </div>
+          <div class="image-col">
+            <!-- Substituir "wifi-exemplo.png" pelo nome real do teu ficheiro de imagem -->
+            <img src="images/wifi-exemplo.png" alt="Configuração de Access Point no Packet Tracer" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top: 2rem;">
+        Cada rede Wi‑Fi é anunciada por um Access Point distinto no Packet Tracer, permitindo simular
+        a ligação de portáteis e dispositivos móveis de cada tipo de utilizador.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <small>UFCD 0800 – Serviços Adicionais de Rede · Redes Wi‑Fi</small>
+  </footer>
+</body>
+</html>

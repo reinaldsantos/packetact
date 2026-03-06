@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testes de Funcionamento · Projeto de Rede LAN</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="images/logo.png" alt="Logótipo" class="logo" onerror="this.style.display='none'">
+     
+    </h1>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="topologia.html">Topologia</a>
+      <a href="plano-ip.html">Plano IP</a>
+      <a href="servidores.html">Servidores</a>
+      <a href="wifi.html">Wi‑Fi</a>
+      <a href="testes.html" class="active">Testes</a>
+      <a href="evidencias.html">Evidências</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="testes">
+      <h2>Testes de Funcionamento</h2>
+      <p>
+        Para validar o correto funcionamento da rede e dos serviços configurados,
+        foram realizados os seguintes testes no Cisco Packet Tracer.
+      </p>
+
+      <div class="info-item">
+        <h3>Resumo dos testes</h3>
+        <ul>
+          <li>Conectividade entre PCs e servidores através de <code>ping</code>.</li>
+          <li>Resolução de nomes com o comando <code>nslookup</code>.</li>
+          <li>Acesso ao servidor Web com o browser (HTTP).</li>
+          <li>Transferência de ficheiros através de FTP.</li>
+          <li>Envio e receção de emails entre utilizadores.</li>
+          <li>Verificação da atribuição automática de IP via DHCP (<code>ipconfig</code>).</li>
+        </ul>
+      </div>
+
+      <p>
+        As capturas de ecrã destes testes podem ser consultadas em detalhe na página
+        de <a href="evidencias.html">Evidências</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <small>UFCD 0800 – Serviços Adicionais de Rede · Testes de Funcionamento</small>
+  </footer>
+</body>
+</html>
+

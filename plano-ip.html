@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano de Endereçamento IP · Projeto de Rede LAN</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="images/logo.png" alt="Logótipo" class="logo" onerror="this.style.display='none'">
+   
+    </h1>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="topologia.html">Topologia</a>
+      <a href="plano-ip.html" class="active">Plano IP</a>
+      <a href="servidores.html">Servidores</a>
+      <a href="wifi.html">Wi‑Fi</a>
+      <a href="testes.html">Testes</a>
+      <a href="evidencias.html">Evidências</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="plano-ip">
+      <h2>Plano de Endereçamento IP</h2>
+      <p>
+        O plano de endereçamento IP foi definido para garantir uma gestão simples e coerente
+        de todos os dispositivos da rede, facilitando a configuração e o troubleshooting.
+      </p>
+
+      <div class="grid">
+        <div class="info-item">
+          <h3>Parâmetros principais da rede</h3>
+          <ul>
+            <li><strong>Rede:</strong> 192.168.1.0</li>
+            <li><strong>Máscara:</strong> 255.255.255.0</li>
+            <li><strong>Gateway:</strong> 192.168.1.1</li>
+            <li><strong>Intervalo DHCP:</strong> 192.168.1.10 – 192.168.1.40</li>
+          </ul>
+        </div>
+
+        <div class="info-item">
+          <h3>Servidores</h3>
+          <ul>
+            <li><strong>Servidor DHCP:</strong> 192.168.1.1</li>
+            <li><strong>Servidor DNS:</strong> 192.168.1.2</li>
+            <li><strong>Servidor Web:</strong> 192.168.1.3</li>
+            <li><strong>Servidor Email:</strong> 192.168.1.5</li>
+            <li><strong>Servidor FTP:</strong> 192.168.1.6</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>
+        Os computadores dos utilizadores obtêm automaticamente os seus endereços IP via DHCP,
+        garantindo que não existem conflitos de endereços e que todos utilizam o mesmo gateway
+        e servidores DNS configurados.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <small>UFCD 0800 – Serviços Adicionais de Rede · Plano de Endereçamento IP</small>
+  </footer>
+</body>
+</html>
+

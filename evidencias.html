@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidências e Capturas de Ecrã · Projeto de Rede LAN</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="images/logo.png" alt="Logótipo" class="logo" onerror="this.style.display='none'">
+    
+    </h1>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="topologia.html">Topologia</a>
+      <a href="plano-ip.html">Plano IP</a>
+      <a href="servidores.html">Servidores</a>
+      <a href="wifi.html">Wi‑Fi</a>
+      <a href="testes.html">Testes</a>
+      <a href="evidencias.html" class="active">Evidências</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="evidencias">
+      <h2>Evidências de Funcionamento</h2>
+      <p>
+        Nesta secção são apresentadas algumas capturas de ecrã que comprovam o
+        funcionamento da rede e dos serviços configurados no Packet Tracer.
+      </p>
+
+      <div class="grid gallery">
+        <div class="info-item gallery-item">
+          <h3>Teste de ping</h3>
+          <p>Verificação de conectividade entre um PC e o servidor Web.</p>
+          <img src="images/ping.png" alt="Teste de ping" loading="lazy"
+               class="lightbox-thumb"
+               data-full="images/ping.png"
+               data-caption="Teste de ping entre um PC e o servidor Web.">
+        </div>
+
+        <div class="info-item gallery-item">
+          <h3>Resolução DNS</h3>
+          <p>Comando <code>nslookup</code> para o domínio <code>www.escolafundao.pt</code>.</p>
+          <img src="images/nslookup.png" alt="Teste de DNS com nslookup" loading="lazy"
+               class="lightbox-thumb"
+               data-full="images/nslookup.png"
+               data-caption="Resolução de nome www.escolafundao.pt com o comando nslookup.">
+        </div>
+
+        <div class="info-item gallery-item">
+          <h3>servidor Web</h3>
+          <p>Página institucional aberta no browser de um dos computadores.</p>
+          <img src="images/webacess.png" alt="Acesso ao servidor Web" loading="lazy"
+               class="lightbox-thumb"
+               data-full="images/webacess.png"
+               data-caption="Página institucional carregada a partir do servidor Web.">
+        </div>
+
+        <div class="info-item gallery-item">
+          <h3>Transferência FTP</h3>
+          <p>Envio de ficheiros para o servidor FTP a partir de um cliente.</p>
+          <img src="images/ftp.png" alt="Transferência FTP" loading="lazy"
+               class="lightbox-thumb"
+               data-full="images/ftp.png"
+               data-caption="Transferência de ficheiros entre cliente e servidor FTP.">
+        </div>
+
+        <div class="info-item gallery-item">
+          <h3>Envio de email</h3>
+          <p>Mensagem enviada entre utilizadores através do servidor de email.</p>
+          <img src="images/email.png" alt="Envio de email" loading="lazy"
+               class="lightbox-thumb"
+               data-full="images/email.png"
+               data-caption="Envio de email entre utilizadores através do servidor de correio.">
+        </div>
+
+        <div class="info-item gallery-item">
+          <h3>Atribuição DHCP</h3>
+          <p>Comando <code>ipconfig</code> a mostrar o endereço IP recebido por DHCP.</p>
+          <img src="images/dhcp.png" alt="IP atribuído por DHCP" loading="lazy"
+               class="lightbox-thumb"
+               data-full="images/dhcp.png"
+               data-caption="Resultado do comando ipconfig com IP atribuído por DHCP.">
+        </div>
+      </div>
+
+      
+    </section>
+  </main>
+
+  <!-- Lightbox simples em JavaScript puro -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content" role="dialog" aria-modal="true">
+      <button class="lightbox-close" aria-label="Fechar imagem">&times;</button>
+      <img src="" alt="" id="lightbox-image">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer>
+    <small>UFCD 0800 – Serviços Adicionais de Rede · Evidências</small>
+  </footer>
+
+  <script>
+    // Lightbox em JS puro
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function abrirLightbox(src, caption, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function fecharLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+      lightboxCaption.textContent = '';
+    }
+
+    document.querySelectorAll('.lightbox-thumb').forEach(img => {
+      img.addEventListener('click', () => {
+        const full = img.getAttribute('data-full') || img.src;
+        const caption = img.getAttribute('data-caption') || img.alt;
+        abrirLightbox(full, caption, img.alt);
+      });
+    });
+
+    document.querySelector('.lightbox-close').addEventListener('click', fecharLightbox);
+    document.querySelector('.lightbox-backdrop').addEventListener('click', fecharLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') fecharLightbox();
+    });
+  </script>
+</body>
+</html>
+

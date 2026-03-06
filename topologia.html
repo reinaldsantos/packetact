@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topologia da Rede · Projeto de Rede LAN</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="images/logo.png" alt="Logótipo" class="logo" onerror="this.style.display='none'">
+   
+    </h1>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="topologia.html" class="active">Topologia</a>
+      <a href="plano-ip.html">Plano IP</a>
+      <a href="servidores.html">Servidores</a>
+      <a href="wifi.html">Wi‑Fi</a>
+      <a href="testes.html">Testes</a>
+      <a href="evidencias.html">Evidências</a>
+    </nav>
+  </header>
+  <main>
+    <section id="topologia">
+      <h2>Topologia da Rede</h2>
+      <div class="two-col">
+        <div class="text-col">
+          <p>A topologia foi desenhada no Cisco Packet Tracer com dois switches centrais, três Access Points e cinco servidores ligados à rede principal.</p>
+          <p><strong>Dispositivos principais:</strong></p>
+          <ul>
+            <li>2 Switches Cisco 2960</li>
+            <li>3 Access Points (WiFi_Alunos, WiFi_Professores, WiFi_Convidados)</li>
+            <li>Servidores: DHCP, DNS, Web, Email, FTP</li>
+            <li>2 Impressoras de rede</li>
+            <li>Computadores fixos e portáteis</li>
+          </ul>
+        </div>
+        <div class="image-col">
+          <img src="images/topologia.png" alt="Topologia no Packet Tracer" loading="lazy">
+        </div>
+      </div>
+      <p>O diagrama completo mostra a disposição lógica dos equipamentos e as ligações cabladas e sem fios.</p>
+    </section>
+  </main>
+  <footer>
+    <small>UFCD 0800 – Serviços Adicionais de Rede · Topologia</small>
+  </footer>
+</body>
+</html>
