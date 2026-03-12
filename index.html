@@ -14,13 +14,15 @@
      
     </h1>
     <nav id="menu">
-      <a href="index.html" class="active">Início</a>
+      <a href="index.html">Início</a>
       <a href="topologia.html">Topologia</a>
       <a href="plano-ip.html">Plano IP</a>
       <a href="servidores.html">Servidores</a>
       <a href="wifi.html">Wi‑Fi</a>
       <a href="testes.html">Testes</a>
       <a href="evidencias.html">Evidências</a>
+      <a href="crud.html" class="active">CRUD</a>
+      <a href="ver-pdf.html">PDF</a>
     </nav>
   </header>
 
@@ -33,7 +35,12 @@
           <p>A rede inclui acesso à Internet, partilha de ficheiros, páginas web internas, correio eletrónico, impressão em rede e três redes Wi‑Fi para diferentes tipos de utilizadores.</p>
         </div>
         <div class="image-col">
-          <img src="images/topologia.png" alt="Topologia da rede" loading="lazy">
+          <img src="images/topologia.png" 
+               alt="Topologia da rede" 
+               loading="lazy"
+               class="lightbox-trigger"
+               data-full="images/topologia.png"
+               data-caption="Topologia da rede no Packet Tracer">
         </div>
       </div>
     </section>
@@ -72,5 +79,53 @@
   <footer>
     <small>UFCD 0800 – Serviços Adicionais de Rede · Trabalho realizado por Gabriel Santos · 2026</small>
   </footer>
+
+
+  <!-- Lightbox -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <div class="lightbox-backdrop"></div>
+  <div class="lightbox-content" role="dialog" aria-modal="true">
+    <button class="lightbox-close" aria-label="Fechar imagem">&times;</button>
+    <img src="" alt="" id="lightbox-image">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+</div>
+
+<script>
+  // Lightbox em JS puro
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-image');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+
+  function abrirLightbox(src, caption, alt) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  }
+
+  function fecharLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+    lightboxCaption.textContent = '';
+  }
+
+  // Seleciona todas as imagens que devem abrir no lightbox (com a classe "lightbox-trigger")
+  document.querySelectorAll('.lightbox-trigger').forEach(img => {
+    img.addEventListener('click', () => {
+      const full = img.getAttribute('data-full') || img.src;
+      const caption = img.getAttribute('data-caption') || img.alt;
+      abrirLightbox(full, caption, img.alt);
+    });
+  });
+
+  document.querySelector('.lightbox-close').addEventListener('click', fecharLightbox);
+  document.querySelector('.lightbox-backdrop').addEventListener('click', fecharLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharLightbox();
+  });
+</script>
 </body>
 </html>

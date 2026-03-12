@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizar PDF + Questões · Projeto de Rede LAN</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <style>
+    /* Ajustes para a página de visualização */
+    .pdf-container {
+      width: 100%;
+      height: 60vh;   /* altura ajustada */
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 2rem 0;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .pdf-info {
+      background: var(--bg-alt);
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+    /* Estilo para a lista de questões */
+    .questoes-lista {
+      list-style: none;
+      padding: 0;
+    }
+    .questao-item {
+  padding: 1.2rem;
+}
+
+.questao-item strong {
+  font-size: 1rem;
+}
+
+.resposta {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <img src="images/logo.png" alt="Logótipo" class="logo" onerror="this.style.display='none'">
+      Projeto de Rede LAN
+    </h1>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="topologia.html">Topologia</a>
+      <a href="plano-ip.html">Plano IP</a>
+      <a href="servidores.html">Servidores</a>
+      <a href="wifi.html">Wi‑Fi</a>
+      <a href="testes.html">Testes</a>
+      <a href="evidencias.html">Evidências</a>
+      <a href="crud.html">CRUD</a>
+      <a href="ver-pdf.html" class="active">PDF + Questões</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Secção do visualizador de PDF -->
+    <section>
+      <h2>Visualizar Relatório em PDF</h2>
+      <div class="pdf-info">
+        <p><strong>Ficheiro:</strong> projeto-rede-lan.pdf</p>
+        <p><strong>Descrição:</strong> Relatório técnico completo do projeto de rede LAN, incluindo todas as configurações, testes e evidências.</p>
+        <p><em>Podes usar os comandos de zoom e navegação do teu leitor de PDF.</em></p>
+      </div>
+
+      <div class="pdf-container">
+        <!-- Substitui 'projeto-rede-lan.pdf' pelo caminho correto do teu ficheiro PDF -->
+        <iframe src="projeto-rede-lan.pdf" title="Relatório do Projeto"></iframe>
+      </div>
+
+      <p style="text-align: center; margin-top: 1rem;">
+        <a href="projeto-rede-lan.pdf" download>📥 Descarregar PDF</a>
+      </p>
+    </section>
+
+    <!-- Nova secção com as questões respondidas -->
+    <section>
+      <h2>Questões sobre a Rede</h2>
+      <p>Respostas às perguntas teóricas relacionadas com o projeto e com conceitos de redes.</p>
+
+      <div class="questoes-lista">
+        <!-- 17 -->
+        <div class="questao-item">
+          <strong>17. Quantos hosts podem existir na rede configurada com a máscara utilizada?</strong>
+          <div class="resposta">
+            <p>Com a máscara <code>255.255.255.0</code> (<code>/24</code>), o número de endereços disponíveis para hosts é <code>2⁸ – 2 = 254</code> (excluindo o endereço de rede e o de broadcast).</p>
+          </div>
+        </div>
+
+        <!-- 18 -->
+        <div class="questao-item">
+          <strong>18. Qual seria o broadcast da rede?</strong>
+          <div class="resposta">
+            <p>O endereço de broadcast da rede <code>192.168.1.0/24</code> é <code>192.168.1.255</code>.</p>
+          </div>
+        </div>
+
+        <!-- 19 -->
+        <div class="questao-item">
+          <strong>19. O que aconteceria se o servidor DHCP fosse desligado?</strong>
+          <div class="resposta">
+            <p>Os computadores configurados para obter IP automaticamente não conseguiriam receber um endereço válido. Após timeout, alguns sistemas atribuem um endereço <strong>APIPA</strong> (<code>169.254.x.x</code>), mas a comunicação com a rede principal seria interrompida.</p>
+          </div>
+        </div>
+
+        <!-- 20 -->
+        <div class="questao-item">
+          <strong>20. Que tipo de endereço IP um computador poderá obter se não encontrar servidor DHCP?</strong>
+          <div class="resposta">
+            <p>Endereço da faixa <strong>APIPA</strong> (<code>169.254.0.0/16</code>) atribuído automaticamente pelo sistema operativo, permitindo apenas comunicação local entre equipamentos na mesma ligação física.</p>
+          </div>
+        </div>
+
+        <!-- 21 -->
+        <div class="questao-item">
+          <strong>21. Em que situações é recomendável utilizar IP estático em vez de DHCP?</strong>
+          <div class="resposta">
+            <p>Em dispositivos que necessitam de um endereço fixo para serem acedidos de forma confiável, como servidores (DNS, Web, Email, FTP), impressoras de rede, routers e equipamentos de infraestrutura.</p>
+          </div>
+        </div>
+
+        <!-- 22 -->
+        <div class="questao-item">
+          <strong>22. Explique o que acontece quando um utilizador escreve no navegador: www.escolafundao.pt</strong>
+          <div class="resposta">
+            <p>O browser faz uma consulta DNS para resolver o nome <code>www.escolafundao.pt</code> no endereço IP correspondente (<code>192.168.1.3</code>). De seguida, estabelece uma ligação HTTP a esse IP e solicita a página, que é então exibida.</p>
+          </div>
+        </div>
+
+        <!-- 23 -->
+        <div class="questao-item">
+          <strong>23. Que comando pode utilizar para verificar a resolução de nomes DNS?</strong>
+          <div class="resposta">
+            <p><code>nslookup</code> (no Windows/Linux) ou <code>dig</code> (Linux/macOS). Exemplo: <code>nslookup www.escolafundao.pt</code>.</p>
+          </div>
+        </div>
+
+        <!-- 24 -->
+        <div class="questao-item">
+          <strong>24. O que aconteceria se o servidor DNS falhasse?</strong>
+          <div class="resposta">
+            <p>Os utilizadores não conseguiriam aceder a serviços por nome (ex.: <code>www.escolafundao.pt</code>), mas ainda poderiam aceder diretamente pelos endereços IP (<code>192.168.1.3</code>).</p>
+          </div>
+        </div>
+
+        <!-- 25 -->
+        <div class="questao-item">
+          <strong>25. Qual é a função do protocolo HTTP?</strong>
+          <div class="resposta">
+            <p>O HTTP (<em>Hypertext Transfer Protocol</em>) permite a transferência de hipertexto (páginas web, imagens, etc.) entre um servidor e um cliente (navegador).</p>
+          </div>
+        </div>
+
+        <!-- 26 -->
+        <div class="questao-item">
+          <strong>26. Qual é a porta utilizada pelo protocolo HTTP?</strong>
+          <div class="resposta">
+            <p>Porta <code>80</code> para HTTP e porta <code>443</code> para HTTPS (versão segura).</p>
+          </div>
+        </div>
+
+        <!-- 27 -->
+        <div class="questao-item">
+          <strong>27. Que aplicação utilizamos para aceder a um servidor web?</strong>
+          <div class="resposta">
+            <p>Um <strong>navegador web</strong> (browser), como Chrome, Firefox, Edge, etc.</p>
+          </div>
+        </div>
+
+        <!-- 28 -->
+        <div class="questao-item">
+          <strong>28. Qual é a função de um servidor FTP?</strong>
+          <div class="resposta">
+            <p>Permite a transferência de ficheiros entre um cliente e um servidor, possibilitando o upload e download de dados.</p>
+          </div>
+        </div>
+
+        <!-- 29 -->
+        <div class="questao-item">
+          <strong>29. Qual é a porta padrão do protocolo FTP?</strong>
+          <div class="resposta">
+            <p>Porta <code>21</code> para comandos/controlo; a transferência de dados pode usar a porta <code>20</code> (modo ativo) ou portas dinâmicas (modo passivo).</p>
+          </div>
+        </div>
+
+        <!-- 30 -->
+        <div class="questao-item">
+          <strong>30. Indique uma situação prática em que o FTP pode ser utilizado numa escola.</strong>
+          <div class="resposta">
+            <p>Distribuição de materiais de estudo (PDFs, exercícios) pelos professores; recolha de trabalhos dos alunos; partilha de ficheiros entre departamentos.</p>
+          </div>
+        </div>
+
+        <!-- 31 -->
+        <div class="questao-item">
+          <strong>31. Qual é a função de um servidor de correio eletrónico?</strong>
+          <div class="resposta">
+            <p>Gerir o envio, receção e armazenamento de mensagens de email, utilizando protocolos como SMTP, POP3 e IMAP.</p>
+          </div>
+        </div>
+
+        <!-- 32 -->
+        <div class="questao-item">
+          <strong>32. Indique dois protocolos utilizados em serviços de email.</strong>
+          <div class="resposta">
+            <p><strong>SMTP</strong> (envio) e <strong>POP3</strong> ou <strong>IMAP</strong> (receção).</p>
+          </div>
+        </div>
+
+        <!-- 33 -->
+        <div class="questao-item">
+          <strong>33. Explique a diferença entre SMTP e POP3/IMAP.</strong>
+          <div class="resposta">
+            <p><strong>SMTP</strong> é usado para enviar mensagens (cliente → servidor ou servidor → servidor). <strong>POP3</strong> transfere as mensagens do servidor para o cliente, normalmente apagando‑as do servidor. <strong>IMAP</strong> permite gerir mensagens diretamente no servidor, sincronizando pastas e mantendo cópias.</p>
+          </div>
+        </div>
+
+        <!-- 34 -->
+        <div class="questao-item">
+          <strong>34. Explique de que forma os seguintes serviços trabalham em conjunto numa rede: DHCP, DNS, Web e Email.</strong>
+          <div class="resposta">
+            <p>O <strong>DHCP</strong> atribui automaticamente endereços IP e configurações de rede (gateway, DNS) aos dispositivos. O <strong>DNS</strong> traduz nomes de domínio (ex.: <code>www.escolafundao.pt</code>) em endereços IP. O servidor <strong>Web</strong> disponibiliza páginas acessíveis através desses nomes. O servidor de <strong>Email</strong> permite troca de mensagens. Todos dependem da conectividade básica fornecida pelo DHCP e da resolução de nomes do DNS para que utilizadores acedam facilmente aos serviços sem memorizar IPs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>UFCD 0800 – Serviços Adicionais de Rede · Visualizador de PDF e Questões</small>
+  </footer>
+</body>
+</html>
